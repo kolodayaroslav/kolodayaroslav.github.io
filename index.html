@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 <div class="progress" id="progress"></div>
@@ -26,8 +27,14 @@
 </nav>
 
 <header class="hero" id="top">
+  <div class="space" aria-hidden="true">
+    <div class="orbit o2"><span class="moon"></span></div>
+    <div class="planet"></div>
+    <div class="ring"></div>
+    <div class="orbit"><span class="moon"></span></div>
+  </div>
   <div class="hero-left reveal">
-    <p class="kicker mono"><span class="dot"></span> online · ready to pwn</p>
+    <p class="kicker mono"><span class="dot"></span> online · orbit stable · ready to pwn</p>
     <h1 class="glitch" id="name"></h1>
     <p class="role mono">&gt; <span id="role"></span><span class="caret">█</span></p>
     <p class="about" id="about"></p>
@@ -35,7 +42,7 @@
   </div>
 
   <div class="terminal reveal" id="terminal">
-    <div class="term-bar"><i></i><i></i><i></i><span class="mono">koloda@htb: ~</span></div>
+    <div class="term-bar"><i></i><i></i><i></i><span class="mono">koloda@orbit: ~</span></div>
     <pre class="term-body mono" id="termBody"></pre>
   </div>
 </header>
@@ -85,7 +92,7 @@
 </section>
 
 <footer class="mono">
-  <p>$ echo "thanks for visiting" <span class="caret">█</span></p>
+  <p>$ echo "thanks for visiting · see you among the stars" <span class="caret">█</span></p>
   <p class="muted">© <span id="year"></span> <span id="footName"></span></p>
 </footer>
 
