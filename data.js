@@ -10,7 +10,7 @@ const PROFILE = {
   about: "Вивчаю кібербезпеку та мережі: ламаю машини на Hack The Box, проходжу модулі HTB Academy та курси Cisco Networking Academy.",
   htbId: "4255063",
   links: {
-    "Hack The Box": "https://app.hackthebox.com/profile/4255063",
+    "Hack The Box": "https://app.hackthebox.com/users/4255063",
     "HTB Academy": "https://academy.hackthebox.com/",
     // "GitHub": "https://github.com/...",
     // "LinkedIn": "https://linkedin.com/in/...",
