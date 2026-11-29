@@ -12,7 +12,7 @@ const PROFILE = {
   links: {
     "Hack The Box": "https://profile.hackthebox.com/profile/01a20e98-6361-73f8-9a27-4092fa72bee5",
     "HTB Academy": "https://academy.hackthebox.com/",
-    // "GitHub": "https://github.com/...",
+    "GitHub": "https://github.com/kolodayaroslav",
     // "LinkedIn": "https://linkedin.com/in/...",
   }
 };
