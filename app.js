@@ -69,12 +69,14 @@ setInterval(() => {
     ["out", `${pad("total_htb_xp", 18)}<span class="a">${totalXP}</span>`],
     ["cmd", "ls ./focus"],
     ["out", `<span class="c">pentest/  networking/  ctf/  blue-team/</span>`],
+    ["cmd", "ping -c 1 mars.orbit"],
+    ["out", `<span class="m">64 bytes from mars.orbit: time=</span><span class="a">1337 ms</span>`],
     ["cmd", "./hunt_next_box.sh"],
     ["out", `<span class="m">[*] last pwn:</span> ${esc(machines[0]?.name || "-")} <span class="m">· ${machines[0] ? fmt(machines[0].date) : ""}</span>`],
     ["out", `<span class="p">[+] ready. hacking in progress…</span>`],
   ];
   const body = $("#termBody");
-  const prompt = `<span class="p">┌──(koloda㉿htb)</span>\n<span class="p">└─$</span> `;
+  const prompt = `<span class="p">┌──(koloda㉿orbit)</span>\n<span class="p">└─$</span> `;
   let html = "";
   if (reduceMotion) {
     body.innerHTML = script.map(([t, s]) => t === "cmd" ? prompt + s : s).join("\n");
@@ -299,29 +301,86 @@ addEventListener("pointermove", (e) => {
   document.body.style.setProperty("--my", e.clientY + "px");
 }, { passive: true });
 
-// matrix rain
-(function matrix() {
+// starfield: twinkling stars with parallax + shooting stars
+(function stars() {
+  const cv = $("#stars"), ctx = cv.getContext("2d");
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let w, h, list = [], shooting = [];
+  const TINTS = ["#ffffff", "#cfe8ff", "#e4d9ff", "#a5f3fc"];
+  function size() {
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round((w * h) / 2600);
+    list = Array.from({ length: n }, () => {
+      const z = Math.random();               // depth: 0 far … 1 near
+      return { x: Math.random() * w, y: Math.random() * h, z, r: .3 + z * 1.4,
+        tw: Math.random() * Math.PI * 2, sp: .6 + Math.random() * 1.8, c: TINTS[(Math.random() * TINTS.length) | 0] };
+    });
+  }
+  size(); addEventListener("resize", size);
+  let mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX / w - .5; my = e.clientY / h - .5; }, { passive: true });
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+    const sc = scrollY;
+    for (const s of list) {
+      const px = reduceMotion ? 0 : mx * s.z * 18, py = reduceMotion ? 0 : my * s.z * 18;
+      let y = (s.y - sc * s.z * .15 + py) % h; if (y < 0) y += h;
+      const a = reduceMotion ? .8 : .45 + .55 * Math.abs(Math.sin(t / 1000 * s.sp + s.tw));
+      ctx.globalAlpha = a * (.4 + s.z * .6);
+      ctx.fillStyle = s.c;
+      ctx.beginPath(); ctx.arc(s.x + px, y, s.r, 0, 7); ctx.fill();
+      if (s.r > 1.45) { // little glow cross on brightest stars
+        ctx.globalAlpha = a * .25; ctx.fillRect(s.x + px - s.r * 3, y - .4, s.r * 6, .8); ctx.fillRect(s.x + px - .4, y - s.r * 3, .8, s.r * 6);
+      }
+    }
+    if (!reduceMotion && Math.random() < .006 && shooting.length < 2) {
+      shooting.push({ x: Math.random() * w * .8 + w * .2, y: Math.random() * h * .4, vx: -(7 + Math.random() * 5), vy: 3 + Math.random() * 2, life: 1 });
+    }
+    shooting = shooting.filter((s) => s.life > 0);
+    for (const s of shooting) {
+      const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
+      g.addColorStop(0, `rgba(255,255,255,${s.life})`); g.addColorStop(1, "rgba(167,139,250,0)");
+      ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); ctx.stroke();
+      s.x += s.vx; s.y += s.vy; s.life -= .018;
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(draw);
+})();
+
+// rain of digits + English letters (transparent trails so stars stay visible)
+(function rain() {
   if (reduceMotion) return;
   const cv = $("#matrix"), ctx = cv.getContext("2d");
-  const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>/{}[]#$%&*+=HTB".split("");
-  const fs = 16; let cols, drops, w, h;
+  const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0101".split("");
+  const fs = 16; let cols, drops, speeds, w, h;
   function size() {
     w = cv.width = innerWidth; h = cv.height = innerHeight;
-    cols = Math.ceil(w / fs); drops = Array.from({ length: cols }, () => Math.random() * -h / fs);
+    cols = Math.ceil(w / fs);
+    drops = Array.from({ length: cols }, () => Math.random() * h / fs); // start already on screen
+    speeds = Array.from({ length: cols }, () => .5 + Math.random() * .8);
   }
   size(); addEventListener("resize", size);
   let last = 0;
   (function draw(t) {
     requestAnimationFrame(draw);
-    if (t - last < 55 || document.hidden) return; last = t;
-    ctx.fillStyle = "rgba(7,10,16,.18)"; ctx.fillRect(0, 0, w, h);
-    ctx.font = `${fs}px JetBrains Mono, monospace`;
+    if (t - last < 50 || document.hidden) return; last = t;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.07)"; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.font = `600 ${fs}px JetBrains Mono, monospace`;
     for (let i = 0; i < cols; i++) {
+      if (i % 2) continue; // sparser columns = cleaner look
       const y = drops[i] * fs;
-      ctx.fillStyle = Math.random() > .975 ? "#e8ffd0" : (i % 7 === 0 ? "#2ee6d6" : "#9fef00");
+      const r = Math.random();
+      ctx.fillStyle = r > .97 ? "#ffffff" : (i % 6 === 0 ? "#a78bfa" : i % 10 === 0 ? "#ff6ad5" : "#4cc9f0");
       ctx.fillText(chars[(Math.random() * chars.length) | 0], i * fs, y);
-      if (y > h && Math.random() > .975) drops[i] = 0;
-      drops[i] += .6;
+      if (y > h && Math.random() > .9) drops[i] = Math.random() * -8;
+      drops[i] += speeds[i];
     }
   })(0);
 })();
