@@ -34,7 +34,10 @@ $("#footName").textContent = `${PROFILE.name} · ${PROFILE.nickname}`;
 $("#year").textContent = new Date().getFullYear();
 $("#links").innerHTML =
   `<a class="btn primary" href="#labs">Дивитись досягнення ↓</a>` +
-  Object.entries(PROFILE.links).map(([k, v]) => `<a class="btn" href="${esc(v)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join("");
+  Object.entries(PROFILE.links).map(([k, v]) => {
+    const url = typeof v === "string" ? v : v.url, note = typeof v === "string" ? "" : v.note;
+    return `<a class="btn${note ? " btn-2l" : ""}" href="${esc(url)}" target="_blank" rel="noopener"><span>${esc(k)} ↗</span>${note ? `<small>${esc(note)}</small>` : ""}</a>`;
+  }).join("");
 
 // glitch
 setInterval(() => {
