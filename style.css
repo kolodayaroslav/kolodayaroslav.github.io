@@ -66,6 +66,27 @@ html { overflow-x: clip; }
 }
 .orbit.o2 .moon { width: 8px; height: 8px; top: -4px; background: var(--htb); box-shadow: 0 0 12px var(--htb); }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* photo "ID card" in hero */
+.photo-card { justify-self: start; width: 210px; position: relative; z-index: 1; }
+.photo-frame {
+  padding: 3px; border-radius: 20px;
+  background: linear-gradient(140deg, var(--htb), var(--cyan) 55%, var(--violet));
+  box-shadow: 0 0 40px rgba(76,201,240,.35), 0 0 80px rgba(167,139,250,.2), 0 24px 60px -20px rgba(0,0,0,.85);
+  animation: float 6s ease-in-out infinite;
+}
+.photo-inner { position: relative; overflow: hidden; border-radius: 17px; }
+.photo-inner img { display: block; width: 100%; height: auto; }
+.scan {
+  position: absolute; left: 0; right: 0; top: 0; height: 35%; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(76,201,240,.28) 50%, transparent);
+  border-bottom: 1px solid rgba(76,201,240,.6);
+  animation: scan 4s linear infinite;
+}
+.photo-cap { margin: 12px -60px 0; white-space: nowrap; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.photo-cap span { color: var(--htb); }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes scan { from { transform: translateY(-110%); } to { transform: translateY(300%); } }
 .spotlight {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 30%), rgba(76,201,240,.07), transparent 60%);
@@ -301,6 +322,7 @@ footer p { margin: 6px 0; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
   .space { width: 340px; height: 340px; right: -150px; top: -20px; opacity: .7; }
+  .photo-card { justify-self: center; width: 180px; }
   .planet { inset: 45px; }
   .ring { height: 80px; margin-top: -40px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
