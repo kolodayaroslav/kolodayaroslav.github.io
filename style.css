@@ -42,7 +42,7 @@ html { overflow-x: clip; }
 #matrix { position: fixed; inset: 0; z-index: -2; opacity: .42; pointer-events: none; }
 
 /* planet + orbits in hero */
-.space { position: absolute; right: -140px; top: -10px; width: 520px; height: 520px; z-index: -1; pointer-events: none; }
+.space { position: absolute; right: -20px; top: 10px; width: 520px; height: 520px; z-index: -1; pointer-events: none; }
 .planet {
   position: absolute; inset: 70px; border-radius: 50%;
   background:
