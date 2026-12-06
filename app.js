@@ -76,6 +76,7 @@ setInterval(() => {
     ["out", `<span class="p">[+] ready. hacking in progress…</span>`],
   ];
   const body = $("#termBody");
+  if (!body) return; // terminal removed from the page
   const prompt = `<span class="p">┌──(koloda㉿orbit)</span>\n<span class="p">└─$</span> `;
   let html = "";
   if (reduceMotion) {
