@@ -68,7 +68,7 @@ html { overflow-x: clip; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* photo "ID card" in hero */
-.photo-card { justify-self: start; width: 210px; position: relative; z-index: 1; }
+.photo-card { justify-self: start; width: 210px; position: relative; z-index: 1; margin-left: -90px; }
 .photo-frame {
   padding: 3px; border-radius: 20px;
   background: linear-gradient(140deg, var(--htb), var(--cyan) 55%, var(--violet));
@@ -322,7 +322,7 @@ footer p { margin: 6px 0; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
   .space { width: 340px; height: 340px; right: -150px; top: -20px; opacity: .7; }
-  .photo-card { justify-self: center; width: 180px; }
+  .photo-card { justify-self: center; width: 180px; margin-left: 0; }
   .planet { inset: 45px; }
   .ring { height: 80px; margin-top: -40px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
